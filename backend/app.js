@@ -65,4 +65,56 @@ app.post('/api/auth/signup', async (req, res) => {
     }
 });
 
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { role, username, password } = req.body || {};
+
+    if (!role || !username || !password) {
+      return res.status(400).json({
+        message: 'Please select a role and enter your ID/email and password',
+      });
+    }
+
+    const identifier = username.trim();
+
+    const user = await User.findOne({
+      role: role.trim(),
+      $or: [
+        { email: identifier.toLowerCase() },
+        { licenseId: identifier },
+      ],
+    });
+
+    if (!user) {
+      return res.status(401).json({
+        message: 'Account not found or invalid credentials',
+      });
+    }
+
+    // Compare plain password against hashed password in database
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        message: 'Invalid password',
+      });
+    }
+
+    return res.status(200).json({
+      message: 'Login successful!',
+      redirectTo: '../index.html',
+      user: {
+        id: user._id,
+        role: user.role,
+        fullName: user.fullName,
+        orgName: user.orgName,
+      },
+    });
+  } catch (error) {
+    console.error('Login error:', error);
+    return res.status(500).json({
+      message: 'Something went wrong during login',
+    });
+  }
+});
 module.exports = app;
