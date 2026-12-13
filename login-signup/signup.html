@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-MapTul - New User Registration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="signup-body">
+
+  <div class="loginCard">
+  
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; Back to Home</a>
+    </div>
+
+    <div class="portal-header">
+      <h1>e-MapTul</h1>
+      <p>New User Registration</p>
+    </div>
+
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="regRole">Register As</label>
+        <select id="regRole" name="regRole" required>
+          <option value="">-- Select your role --</option>
+          <option value="manufacturer">Manufacturer</option>
+          <option value="owner">Factory / Business Owner</option>
+          <option value="inspector">Legal Metrology Inspector</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="orgName">Company / Factory / Department Name</label>
+        <input type="text" id="orgName" name="orgName" placeholder="e.g., Apex Scales Pvt. Ltd." required />
+      </div>
+
+      <div class="form-group">
+        <label for="licenseId">LM License / GST / Officer ID</label>
+        <input type="text" id="licenseId" name="licenseId" placeholder="Enter official registration ID" required />
+      </div>
+
+      <div class="form-group">
+        <label for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" name="regEmail" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="regPassword">Create Password</label>
+        <input type="password" id="regPassword" name="regPassword" placeholder="Create a password" required />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required />
+      </div>
+
+      <!-- You have write the JS such that it unlocks this once all fields are filled and passwords match -->
+      <button type="submit" id="signupBtn" disabled>Create Account</button>
+    </form>
+
+    <p class="switch-link">
+      Already have an account? <a href="login.html">Login here</a>
+    </p>
+  </div>
+
+</body>
+</html>

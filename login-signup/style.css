@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+/* ============================================== HOME PAGE ==============================================*/
+
+.homePage-body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #F0F4F8;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.homeBody-div {
+  background-color: #FFFFFF;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(26, 54, 93, 0.08);
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+}
+
+.homeBody-div h1 {
+  color: #1A365D;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.homeBody-div h4{
+  color: #475569;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.75rem;
+}
+
+.home-login-button,
+.home-signup-button {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Targets the first button (Login) */
+.home-login-button{
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  width: 100%;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-login-button:hover {
+  background-color: #1D4ED8;
+}
+
+.homeBody-div p {
+  color: #64748B;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 10px;
+}
+
+/* Targets the second button (Sign up) */
+.home-signup-button{
+  background-color: #FFFFFF;
+  color: #2563EB;
+  border: 2px solid #2563EB;
+  padding: 0.7rem 1.5rem;
+  width: 100%;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.home-signup-button:hover {
+  background-color: #EFF6FF;
+}
+
+
+/* ================================= LOGIN & SIGNUP PAGE ==============================================*/
+
+.login-body,
+.signup-body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #F0F4F8; 
+  color: #334155;           
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem;
+}
+
+.loginCard {
+  background-color: #FFFFFF;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(26, 54, 93, 0.08);
+  width: 100%;
+  max-width: 420px;
+}
+
+.top-nav {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.back-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748B; /* Cool Gray subtle text */
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #2563EB; /* Turns Trust Blue on hover */
+}
+
+.portal-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.portal-header h1 {
+  font-size: 1.4rem;
+  color: #1A365D;       
+  margin: 0 0 0.45rem 0;
+}
+
+.portal-header p {
+  font-size: 0.85rem;
+  color: #64748B;           
+  margin: 0;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.form-group {
+  margin-bottom: 1.15rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;       
+  margin-bottom: 0.4rem;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  background-color: #FFFFFF;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #94A3B8;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2563EB;    
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+#loginBtn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #2563EB; 
+  color: #FFFFFF;            
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+/* Locked state before all fields are filled */
+#loginBtn:disabled {
+  background-color: #94A3B8; 
+  color: #F8FAFC;
+  cursor: not-allowed;
+}
+
+/* Active hover state once unlocked */
+#loginBtn:not(:disabled):hover {
+  background-color: #1D4ED8; 
+}
+
+.switch-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: #475569; /* Medium Slate */
+}
+
+.switch-link a {
+  color: #2563EB; /* Trust Blue */
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+/* ================================= SPECIFIC IN SIGNUP PAGE ==============================================*/
+
+#signupBtn {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #059669; 
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s;
+}
+
+#signupBtn:disabled {
+  background-color: #94A3B8; 
+  color: #F8FAFC;
+  cursor: not-allowed;
+}
+
+#signupBtn:not(:disabled):hover {
+  background-color: #047857; 
+}
