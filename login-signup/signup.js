@@ -37,44 +37,54 @@ function validateSignupForm() {
 
 validateSignupForm();
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-  if (regpassword.value !== confirmpassword.value) {
-    console.error('Passwords do not match');
-    return;
-  }
-
-  const trader = {
-    role: regrole.value,
-    fullName: fullname.value,
-    orgName: orgname.value,
-    licenseId: licenseId.value,
-    email: regemail.value,
-    password: regpassword.value,
-  };
-
-  try {
-    if (signbtn) {
-      signbtn.disabled = true;
+    if (!regpassword || !confirmpassword || regpassword.value !== confirmpassword.value) {
+      alert('Passwords do not match');
+      validateSignupForm();
+      return;
     }
 
-    const response = await fetch('http://localhost:5000/api/auth/signup', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(trader),
-    });
+    const trader = {
+      role: regrole.value.trim(),
+      fullName: fullname.value.trim(),
+      orgName: orgname.value.trim(),
+      licenseId: licenseId.value.trim(),
+      email: regemail.value.trim(),
+      password: regpassword.value,
+    };
 
-    const data = await response.json();
-    if (!response.ok) {
-      throw new Error(data.message || 'Signup failed');
+    try {
+      if (signbtn) {
+        signbtn.disabled = true;
+      }
+
+      const response = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(trader),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message || 'Signup failed');
+      }
+
+      const targetUrl = new URL(data.redirectTo || '../index.html', window.location.origin);
+      if (data.user?.id) {
+        targetUrl.searchParams.set('userId', data.user.id);
+      }
+
+      window.location.href = targetUrl.pathname + targetUrl.search;
+    } catch (error) {
+      console.error('Error submitting form:', error.message);
+      alert(error.message || 'Signup failed');
+      validateSignupForm();
     }
-
-    console.log('Success:', data);
-  } catch (error) {
-    console.error('Error submitting form:', error.message);
-    validateSignupForm();
-  }
-});
+  });
+}

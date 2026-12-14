@@ -192,3 +192,14 @@ body {
     flex-direction: column;
   }
 }
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+.tab-panel:not([hidden]) {
+  display: block !important;
+}
+
+#overview.tab-panel:not([hidden]) {
+  display: grid !important;
+}

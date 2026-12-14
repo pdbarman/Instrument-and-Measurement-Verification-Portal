@@ -36,7 +36,30 @@ const userSchema = new mongoose.Schema(
       required: true,
       minlength: 6,
     },
+    inspectorCode: {
+  type: String,
+  unique: true,
+  sparse: true,
+  trim: true,
+},
+manufacturerCode: {
+  type: String,
+  unique: true,
+  sparse: true,
+  trim: true,
+},
+ownerCode: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
+    },
+    assignedZone: {
+      type: String,
+      trim: true,
+      default: '',
   },
+},
   { timestamps: true }
 );
 

@@ -9,8 +9,7 @@
 <body>
 
   <div class="dashboard-wrapper">
-    
-    <!-- Common Left Sidebar -->
+
     <aside class="sidebar">
       <div class="sidebar-brand">
         <h2>e-MapTul</h2>
@@ -18,68 +17,59 @@
       </div>
 
       <nav class="sidebar-nav">
-        <a href="#profile-section" class="nav-item active">My Profile</a>
-        <a href="#overview" class="nav-item">Dashboard Overview</a>
-        <a href="#applications-section" class="nav-item">My Applications</a>
-        <a href="#history-section" class="nav-item">Verification History</a>
+        <a href="#profile-section" data-section="profile-section" class="nav-item active">My Profile</a>
+        <a href="#overview" data-section="overview" class="nav-item">Dashboard Overview</a>
+        <a href="#applications-section" data-section="applications-section" class="nav-item">My Applications</a>
+        <a href="#history-section" data-section="history-section" class="nav-item">Verification History</a>
       </nav>
 
       <div class="sidebar-footer">
-        <a href="../index.html" class="logout-btn">Logout</a>
+        <a href="../index.html" id="logout-btn" class="logout-btn">Logout</a>
       </div>
     </aside>
 
     <div class="main-content">
-      
-      <!-- Common Topbar -->
+
       <header class="topbar">
         <div class="page-title">
           <h3>Legal Metrology Factory Owner Portal</h3>
         </div>
         <div class="user-profile">
-          <span>Owner: <strong id="topbar-name">Bengal Agro Mills</strong> (ID: <span id="topbar-id">FAC-512</span>)</span>
+          <span>Owner: <strong id="topbar-name">—</strong> (ID: <span id="topbar-id">—</span>)</span>
         </div>
       </header>
 
-      <!-- Factory Owner's View -->
       <main class="content-body">
 
-        <!-- My Profile -->
-        <section id="profile-section" class="card-box">
+        <section id="profile-section" class="card-box tab-panel">
           <div class="card-header">
             <h3>My Profile</h3>
-            <span class="status-badge status-approved">Registered Facility</span>
+            <span class="status-badge status-approved" id="prof-status">Loading...</span>
           </div>
 
-          <!-- Factory Owner Signup Information Grid -->
           <div class="profile-details-grid">
             <div class="profile-item">
               <span class="profile-label">Factory / Business Name</span>
-              <p class="profile-value" id="prof-name">Bengal Agro Mills</p>
+              <p class="profile-value" id="prof-name">—</p>
             </div>
             <div class="profile-item">
               <span class="profile-label">Factory License / Reg. ID</span>
-              <p class="profile-value" id="prof-id">FAC-512</p>
+              <p class="profile-value" id="prof-id">—</p>
             </div>
             <div class="profile-item">
               <span class="profile-label">Role</span>
-              <p class="profile-value" id="prof-role">Factory / Commercial Owner</p>
+              <p class="profile-value" id="prof-role">—</p>
             </div>
             <div class="profile-item">
               <span class="profile-label">Email Address</span>
-              <p class="profile-value" id="prof-email">ops@bengalagromills.in</p>
+              <p class="profile-value" id="prof-email">—</p>
             </div>
             <div class="profile-item">
-              <span class="profile-label">Phone Number</span>
-              <p class="profile-value" id="prof-phone">+91 98XXXXXX88</p>
-            </div>
-            <div class="profile-item">
-              <span class="profile-label">Factory Premise Address</span>
-              <p class="profile-value" id="prof-zone">Durgapur Industrial Estate, West Bengal</p>
+              <span class="profile-label">Factory Premise / Organization</span>
+              <p class="profile-value" id="prof-zone">—</p>
             </div>
           </div>
 
-          <!-- Small Summary Table -->
           <div class="profile-summary-table">
             <table class="data-table">
               <thead>
@@ -97,9 +87,8 @@
             </table>
           </div>
         </section>
-        
-        <!-- Stats Cards -->
-        <section id="overview" class="stats-grid">
+
+        <section id="overview" class="stats-grid tab-panel" hidden>
           <div class="stat-card">
             <h4>Pending / Scheduled</h4>
             <p class="stat-number" id="stat-pending">0</p>
@@ -114,16 +103,15 @@
           </div>
         </section>
 
-        <!-- Active Applications Table -->
-        <section id="applications-section" class="card-box">
+        <section id="applications-section" class="card-box tab-panel" hidden>
           <div class="card-header">
             <h3>Submitted Verification Applications</h3>
             <div class="header-actions">
               <input type="text" id="search-input" placeholder="Search by Serial No. or Instrument...">
-              <a href="../dashboard-applyform/applyform.html" class="btn-primary action-link">+ Apply for Verification</a>
+              <a href="../dashboard-applyform/applyform.html" id="apply-btn" class="btn-primary action-link">+ Apply for Verification</a>
             </div>
           </div>
-          
+
           <div class="table-responsive">
             <table class="data-table">
               <thead>
@@ -136,19 +124,16 @@
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody id="applications-tbody">
-                <!-- Backend API se submitted applications yahan render hoga -->
-              </tbody>
+              <tbody id="applications-tbody"></tbody>
             </table>
           </div>
         </section>
 
-        <!-- Past Verification History Table -->
-        <section id="history-section" class="card-box">
+        <section id="history-section" class="card-box tab-panel" hidden>
           <div class="card-header">
             <h3>Verification & Certificate History</h3>
           </div>
-          
+
           <div class="table-responsive">
             <table class="data-table">
               <thead>
@@ -160,9 +145,7 @@
                   <th>Status</th>
                 </tr>
               </thead>
-              <tbody id="history-tbody">
-                <!-- Backend API se past history yahan render hoga -->
-              </tbody>
+              <tbody id="history-tbody"></tbody>
             </table>
           </div>
         </section>

@@ -21,6 +21,7 @@ checkInputs();
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  loginBtn.disabled = true;
 
   try {
     const res = await fetch('/api/auth/login', {
@@ -35,13 +36,19 @@ form.addEventListener('submit', async (e) => {
     });
 
     const data = await res.json();
+
     if (!res.ok) {
       throw new Error(data.message || 'Login failed');
     }
 
-    window.location.href = data.redirectTo || '../index.html';
+    const targetUrl = new URL(data.redirectTo || '../index.html', window.location.origin);
+    if (data.user?.id) {
+      targetUrl.searchParams.set('userId', data.user.id);
+    }
+    window.location.href = targetUrl.pathname + targetUrl.search;
   } catch (err) {
     console.error(err.message);
     alert(err.message);
+    checkInputs();
   }
 });
