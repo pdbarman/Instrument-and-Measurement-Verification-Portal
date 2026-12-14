@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instrument Verification Form - e-MapTul</title>
+  <link rel="stylesheet" href="inspectorform.css">
+</head>
+<body>
+
+  <!-- Simple Top Header -->
+  <header class="form-topbar">
+    <div class="brand-area">
+      <h2>e-MapTul</h2>
+      <span>Field Inspection Form</span>
+    </div>
+    <a href="inspector.html" class="back-btn">← Back to Dashboard</a>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="form-container">
+    <div class="form-card">
+      <div class="form-card-header">
+        <h3>Instrument Verification Details</h3>
+        <p>Verify the pre-filled instrument details and enter field inspection readings.</p>
+      </div>
+
+      <form id="inspection-form" class="verification-form">
+        
+        <!-- Table Data (Auto-filled from Dashboard) -->
+        <h4 class="section-title">1. Request & Instrument Information</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="request-id">Request ID</label>
+            <input type="text" id="request-id" value="#REQ-201" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="serial-no">Instrument Serial No.</label>
+            <input type="text" id="serial-no" value="DWS-99812" readonly>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="business-name">Business / Factory Name</label>
+            <input type="text" id="business-name" value="Sharma Kirana Store" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="instrument-type">Instrument Type</label>
+            <input type="text" id="instrument-type" value="Digital Weighing Scale (30kg)" readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Registered Location</label>
+          <input type="text" id="location" value="Durgapur, WB" readonly>
+        </div>
+
+        <!-- Section 2: Inspector's On-Site Verification Readings -->
+        <h4 class="section-title">2. Field Verification & Accuracy Check</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="standard-weight">Standard Test Weight Used (kg) *</label>
+            <input type="number" step="0.01" id="standard-weight" required placeholder="e.g., 10.00">
+          </div>
+
+          <div class="form-group">
+            <label for="observed-weight">Observed Instrument Reading (kg) *</label>
+            <input type="number" step="0.01" id="observed-weight" required placeholder="e.g., 10.00">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="seal-status">Physical Seal & Tamper Check *</label>
+            <select id="seal-status" required>
+              <option value="">-- Select Seal Condition --</option>
+              <option value="intact">Seal Intact & Undamaged</option>
+              <option value="tampered">Seal Broken / Tampered</option>
+              <option value="missing">Seal Missing</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inspection-date">Date of Inspection *</label>
+            <input type="date" id="inspection-date" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="remarks">Inspector Remarks / Violation Notes</label>
+          <textarea id="remarks" rows="3" placeholder="Enter accuracy error margin, calibration status, or penalty notes..."></textarea>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn-approve">Approve & Generate Certificate</button>
+          <button type="button" id="reject-btn" class="btn-reject">Reject & Issue Notice</button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <script src="inspector.js"></script>
+</body>
+</html>

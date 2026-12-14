@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for Instrument Verification - e-MapTul</title>
+  <link rel="stylesheet" href="applyform.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="form-topbar">
+    <div class="brand-area">
+      <h2>e-MapTul</h2>
+      <span>Verification Application Form</span>
+    </div>
+    <!-- Back button browser history se wapas respective dashboard (Manufacturer ya Owner) par le jayega -->
+    <a href="javascript:history.back()" class="back-btn">← Back to Dashboard</a>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="form-container">
+    <div class="form-card">
+      <div class="form-card-header">
+        <h3>New Instrument Verification Request</h3>
+        <p>Fill in the instrument and premise details to schedule a Legal Metrology inspection.</p>
+      </div>
+
+      <form id="application-form" class="verification-form">
+        
+        <!-- Section 1: Applicant & Business Information -->
+        <h4 class="section-title">1. Applicant & Premise Details</h4>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="applicant-role">Applicant Type *</label>
+            <select id="applicant-role" required>
+              <option value="">-- Select Role --</option>
+              <option value="Manufacturer">Instrument Manufacturer</option>
+              <option value="Factory Owner">Factory / Commercial Owner</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="license-id">License / Registration ID *</label>
+            <input type="text" id="license-id" required placeholder="e.g., MFG-309 or FAC-512">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="business-name">Business / Factory / Company Name *</label>
+            <input type="text" id="business-name" required placeholder="e.g., Apex Scales Pvt. Ltd.">
+          </div>
+
+          <div class="form-group">
+            <label for="location">Registered Location (City, State) *</label>
+            <input type="text" id="location" required placeholder="e.g., Howrah, WB">
+          </div>
+        </div>
+
+        <!-- Section 2: Instrument Details (Matches Inspector Table) -->
+        <h4 class="section-title">2. Weighing / Measuring Instrument Details</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="instrument-type">Instrument Category *</label>
+            <select id="instrument-type" required>
+              <option value="">-- Select Instrument Type --</option>
+              <option value="Digital Weighing Scale">Digital Weighing Scale</option>
+              <option value="Platform Scale">Heavy Platform Scale</option>
+              <option value="Mechanical Beam Scale">Mechanical Beam Scale</option>
+              <option value="Fuel Dispenser / Flow Meter">Fuel Dispenser / Flow Meter</option>
+              <option value="Volumetric Measuring Jar">Volumetric Measuring Jar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="capacity">Max Capacity / Range *</label>
+            <input type="text" id="capacity" required placeholder="e.g., 30kg, 500kg, or 50L">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="serial-no">Instrument Serial Number *</label>
+            <input type="text" id="serial-no" required placeholder="e.g., DWS-99812">
+          </div>
+
+          <div class="form-group">
+            <label for="model-no">Model Approval Number *</label>
+            <input type="text" id="model-no" required placeholder="e.g., IND/09/26/104">
+          </div>
+        </div>
+
+        <!-- Section 3: Schedule Preference -->
+        <h4 class="section-title">3. Inspection Schedule Preference</h4>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="preferred-date">Preferred Inspection Date *</label>
+            <input type="date" id="preferred-date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="request-type">Verification Type *</label>
+            <select id="request-type" required>
+              <option value="Initial Verification">Initial Verification (New Instrument)</option>
+              <option value="Re-verification">Annual Re-verification / Renewal</option>
+              <option value="Post-Repair Verification">Post-Repair Stamping</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Premise / Landmark Notes</label>
+          <textarea id="notes" rows="2" placeholder="Enter nearest landmark or specific gate/unit instructions for the inspector..."></textarea>
+        </div>
+
+        <!-- Submit Action -->
+        <div class="form-actions">
+          <button type="submit" class="btn-submit">Submit Verification Application</button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+  <script src="applyform.js"></script>
+</body>
+</html>
